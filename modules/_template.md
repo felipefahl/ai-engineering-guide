@@ -35,4 +35,6 @@ Steps, expected output and one question to think about.
 
 ## Sources
 
-- [Title](url): what it supports. [verified | inferred]
+Each claim ends with a footnote, like this.[^src] Claims that are my own reasoning say so in the text.
+
+[^src]: [Title](url): what it supports. Checked YYYY-MM-DD. Lab numbers: "Measured with the lab in this module on <model>, YYYY-MM-DD."

@@ -1,6 +1,6 @@
 # 01. Fundamentals: tokens, context window, statelessness
 
-> Last reviewed: 2026-12-08 · Status: Draft
+> Last reviewed: 2026-12-15 · Status: Draft
 
 **In one sentence:** a model reads and writes tokens, sees only what fits in one request and remembers nothing between requests.
 
@@ -26,7 +26,7 @@ sequenceDiagram
 
 A model does not read words or characters. It reads tokens, which are pieces of text. A short common word can be one token. A long or rare word can be several.
 
-The same text gives a different number of tokens depending on the language, the type of content and the model. In the lab, Portuguese and JSON used more tokens per character than English. C# was close to English. [measured 2026-12-08, Claude Haiku 5.5] Newer Claude models (4.7 and later) use a tokenizer that produces about 30% more tokens for the same text than earlier ones. [verified, see Sources]
+The same text gives a different number of tokens depending on the language, the type of content and the model. In the lab, Portuguese and JSON used more tokens per character than English. C# was close to English.[^lab] That is one short sample of each, so take it as a hint, not a rule. Newer Claude models (4.7 and later) use a tokenizer that produces about 30% more tokens for the same text than earlier ones.[^tokens]
 
 Tokens matter because they are the unit for three things you care about:
 
@@ -36,13 +36,13 @@ Tokens matter because they are the unit for three things you care about:
 
 ### The context window
 
-The context window is everything the model can see when it writes an answer. That includes the system prompt, every message you send, tool definitions, tool results, documents and images. It also includes the answer being written, thinking included. [verified]
+The context window is everything the model can see when it writes an answer. That includes the system prompt, every message you send, tool definitions, tool results, documents and images. It also includes the answer being written, thinking included.[^ctx]
 
-Current Claude models have a 1M token window. [verified] That is large, but bigger is not automatically better. As the window fills up, accuracy and recall get worse. Anthropic calls this *context rot*. [verified] What you put in the window matters more than how much fits. That is the subject of module 02.
+Current Claude models have a 1M token window.[^ctx] That is large, but bigger is not automatically better. As the window fills up, accuracy and recall get worse. Anthropic calls this *context rot*.[^ctx] What you put in the window matters more than how much fits. That is the subject of module 02.
 
 ### Statelessness
 
-The API does not remember your previous request. Each request must carry the whole conversation: the system prompt, every earlier message and every earlier answer. [verified]
+The API does not remember your previous request. Each request must carry the whole conversation: the system prompt, every earlier message and every earlier answer.[^ctx]
 
 Chat apps feel like they remember you because the app stores the history and sends it again every time. That has two effects:
 
@@ -51,17 +51,17 @@ Chat apps feel like they remember you because the app stores the history and sen
 
 ### Thinking is output you pay for
 
-Current models can think before they answer. Thinking tokens are billed as output tokens, even when the API does not show you the thinking text. [verified] On Claude Haiku 5.5, the model the lab uses, output costs five times as much as input ($0.50 vs $0.10 per million tokens, for prompts up to 100,000 tokens). [verified]
+Current models can think before they answer. Thinking tokens are billed as output tokens, even when the API does not show you the thinking text.[^ctx] On Claude Haiku 5.5, the model the lab uses, output costs five times as much as input.[^price] That is $0.50 vs $0.10 per million tokens, for prompts up to 100,000 tokens.
 
-The model decides how much to think. On a simple question at low effort it may not think at all, and output tokens match the visible answer. That is what happened in the lab. On a harder task, or at higher effort, the output count can be much larger than the text you see.
+The model decides how much to think. At low effort it can skip thinking on a simple question.[^effort] In the lab, output tokens stayed close to the size of the visible answer, so it probably did not think much. On a harder task, or at higher effort, the output count can be much larger than the text you see.
 
 ## Lab
 
 - **Goal:** see tokens, statelessness and cost with your own numbers.
 - **Time:** 15 minutes.
 - **Code:** [`labs/01-fundamentals`](../../labs/01-fundamentals)
-- **Cost:** about US$ 0.00004 per run on Claude Haiku 5.5. [measured 2026-12-08]
-- Token counting is free. [verified]
+- **Cost:** about $0.000035 per run on Claude Haiku 5.5.[^lab]
+- Token counting is free.[^tokens]
 
 ```powershell
 ant auth login   # or set ANTHROPIC_API_KEY
@@ -78,7 +78,7 @@ What it does:
    - C asks again, this time sending A and its answer along. Now it knows.
 3. Each request prints input tokens, output tokens and cost.
 
-My run (2026-12-08, Claude Haiku 5.5). Yours will differ a little.
+My run (2026-12-08, Claude Haiku 5.5).[^lab]
 
 | Text | Chars | Tokens | Chars per token |
 |---|---|---|---|
@@ -95,8 +95,8 @@ My run (2026-12-08, Claude Haiku 5.5). Yours will differ a little.
 
 Questions to think about:
 
-- C's input is close to A's input plus A's answer plus B's input. Why?
-- Output tokens here are about the size of the visible answer. Run it with `Effort.High` and a harder question. What changes?
+- C's input is close to A's input plus A's answer plus B's input, minus a small fixed overhead per request. Why?
+- Output tokens here stay close to the size of the visible answer. Run it with `Effort.High` and a harder question. What changes?
 - If a support chat has 40 turns, what happens to the cost of turn 40?
 
 ## What a Staff engineer does with it
@@ -117,6 +117,14 @@ This section is my view, based on the sources below. It is not a rule.
 
 ## Sources
 
-- [Context windows, Claude docs](https://platform.claude.com/docs/en/build-with-claude/context-windows): what counts toward the window, 1M window on current models, each turn resends history, thinking billed as output, context rot. [verified 2026-12-08]
-- [Token counting, Claude docs](https://platform.claude.com/docs/en/build-with-claude/token-counting): the count is an estimate, newer tokenizer gives about 30% more tokens, counting is free. [verified 2026-12-08]
-- [Pricing, Claude docs](https://platform.claude.com/docs/en/about-claude/pricing): Claude Haiku 5.5 at $0.10 input and $0.50 output per million tokens (prompts up to 100,000 tokens). [verified 2026-12-08]
+I checked each source on the date shown. If the date is old, the page may have changed.
+
+[^ctx]: [Context windows, Claude docs](https://platform.claude.com/docs/en/build-with-claude/context-windows): what counts toward the window, 1M window on current models, each turn resends history, thinking billed as output, context rot. Claude Haiku 5.5 is in the 1M list. Checked 2026-12-15.
+
+[^tokens]: [Token counting, Claude docs](https://platform.claude.com/docs/en/build-with-claude/token-counting): the count is an estimate, Claude 4.7 and later models use a newer tokenizer that gives about 30% more tokens, counting is free. Checked 2026-12-15.
+
+[^price]: [Pricing, Claude docs](https://platform.claude.com/docs/en/about-claude/pricing): Claude Haiku 5.5 at $0.10 input and $0.50 output per million tokens (prompts up to 100,000 tokens). Checked 2026-12-15.
+
+[^effort]: [Effort, Claude docs](https://platform.claude.com/docs/en/build-with-claude/effort): at lower effort the model can skip thinking on simpler problems. Checked 2026-12-15.
+
+[^lab]: Measured with the lab in this module on Claude Haiku 5.5, 2026-12-08. The overhead per request is estimated by counting a one-character message. Your numbers will differ a little.

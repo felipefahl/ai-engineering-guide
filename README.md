@@ -10,7 +10,7 @@ This is a learning log, not a course from an expert. If something is wrong or ou
 
 | # | Module | Status | Last reviewed |
 |---|---|---|---|
-| 01 | [Fundamentals: tokens, context window, statelessness](modules/01-fundamentals/README.md) | Draft | 2026-12-08 |
+| 01 | [Fundamentals: tokens, context window, statelessness](modules/01-fundamentals/README.md) | Draft | 2026-12-15 |
 | 02 | Context engineering | Planned | |
 | 03 | The harness: agent loop, tools, MCP, skills, hooks, subagents | Planned | |
 | 04 | Evals: golden sets, LLM-as-judge, regression | Planned | |
@@ -48,7 +48,7 @@ cd labs/01-fundamentals
 dotnet run
 ```
 
-Each lab prints what it costs. They use Claude Haiku 5.5, the cheapest current model. Lab 01 cost about US$ 0.00004 per run [measured 2026-12-08].
+Each lab prints what it costs. They use Claude Haiku 5.5, a low-cost model. Lab 01 cost about $0.000035 per run when I measured it on 2026-12-08.
 
 ## License
 
