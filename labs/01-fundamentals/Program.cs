@@ -6,7 +6,7 @@
 using Anthropic;
 using Anthropic.Models.Messages;
 
-// The cheapest current model. The lesson is the same on any model.
+// A low-cost model. The lesson is the same on any model.
 const string Model = "claude-haiku-5-5";
 
 // Price per million tokens for claude-haiku-5-5 on the Claude API (prompts up to 100,000 tokens), as of 2026-12-08.

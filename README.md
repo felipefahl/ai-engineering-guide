@@ -28,14 +28,14 @@ The order matters. Each module uses ideas from the ones before it.
 2. **Diagram:** in Mermaid, so GitHub renders it.
 3. **The idea:** short explanation, no jargon without a definition.
 4. **Lab:** 15 to 30 minutes, in `labs/`.
-5. **What a Staff engineer does with it:** how to decide, standardize and measure it in a team.
+5. **What a Staff engineer does with it (my view):** how to decide, standardize and measure it in a team.
 6. **Sources:** every claim links to where it came from.
 
 ## Staying current
 
 AI tools change every week. Two things keep this repo honest:
 
-- [RADAR.md](RADAR.md) lists what is new and where I place it: adopt, try, watch or skip. It changes weekly.
+- [RADAR.md](RADAR.md) lists what is new and where I place it: adopt, try, watch or skip.
 - Every module has a "Last reviewed" date. If it is old, treat it with care.
 
 ## Running the labs

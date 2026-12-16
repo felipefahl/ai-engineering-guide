@@ -5,3 +5,4 @@ obj/
 *.user
 .claude/
 CLAUDE.md
+modules/_template.md

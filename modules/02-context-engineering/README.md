@@ -101,9 +101,7 @@ Questions to think about:
 - At what turn would the total cost of Full pass Summary if the conversation kept going?
 - What would the summary have to keep for a support chat? An order number? The customer's name?
 
-## What a Staff engineer does with it
-
-This section is my view, based on the sources below. It is not a rule.
+## What a Staff engineer does with it (my view)
 
 - **Decides** the history strategy per feature. A short Q&A can send everything. A long chat or agent needs a window, a summary or compaction.
 - **Sets a standard** for what a summary must keep: names, numbers, dates and decisions. Then tests it with a question about turn 1, like the lab does.
@@ -119,18 +117,18 @@ This section is my view, based on the sources below. It is not a rule.
 
 ## Sources
 
-I checked each source on the date shown. If the date is old, the page may have changed.
+Sources checked on 2026-12-15. If that date is old, the pages may have changed.
 
-[^article]: [Effective context engineering for AI agents, Anthropic Engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (2025-09-29): context engineering as the next step after prompt engineering, context as a finite resource with diminishing returns, attention budget, smallest possible set of high-signal tokens, compaction, tool result clearing. Checked 2026-12-15.
+[^article]: [Effective context engineering for AI agents, Anthropic Engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (2025-09-29): context engineering as the next step after prompt engineering, context as a finite resource with diminishing returns, attention budget, smallest possible set of high-signal tokens, compaction, tool result clearing.
 
-[^ctx]: [Context windows, Claude docs](https://platform.claude.com/docs/en/build-with-claude/context-windows): 1M window, context rot, server-side compaction as the main strategy for context management. Checked 2026-12-15.
+[^ctx]: [Context windows, Claude docs](https://platform.claude.com/docs/en/build-with-claude/context-windows): 1M window, context rot, server-side compaction as the main strategy for context management.
 
-[^compaction]: [Compaction, Claude docs](https://platform.claude.com/docs/en/build-with-claude/compaction): summary written on the server, beta, on-demand and threshold modes, Claude Haiku 5.5 supported. Checked 2026-12-15.
+[^compaction]: [Compaction, Claude docs](https://platform.claude.com/docs/en/build-with-claude/compaction): summary written on the server, beta, on-demand and threshold modes, Claude Haiku 5.5 supported.
 
-[^editing]: [Context editing, Claude docs](https://platform.claude.com/docs/en/build-with-claude/context-editing): clears tool results and thinking blocks server-side, beta, client keeps the full history. Checked 2026-12-15.
+[^editing]: [Context editing, Claude docs](https://platform.claude.com/docs/en/build-with-claude/context-editing): clears tool results and thinking blocks server-side, beta, client keeps the full history.
 
-[^price]: [Pricing, Claude docs](https://platform.claude.com/docs/en/about-claude/pricing): Claude Haiku 5.5 at $0.10 input and $0.50 output per million tokens (prompts up to 100,000 tokens). Checked 2026-12-15.
+[^price]: [Pricing, Claude docs](https://platform.claude.com/docs/en/about-claude/pricing): Claude Haiku 5.5 at $0.10 input and $0.50 output per million tokens (prompts up to 100,000 tokens).
 
-[^caching]: [Prompt caching, Claude docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching): prefix order tools, system, messages, and a change at one level invalidates that level and the ones after it. Checked 2026-12-15.
+[^caching]: [Prompt caching, Claude docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching): prefix order tools, system, messages, and a change at one level invalidates that level and the ones after it.
 
 [^lab]: Measured with the lab in this module on Claude Haiku 5.5, 2026-12-16. Total cost of the run was $0.009383 for the three strategies.

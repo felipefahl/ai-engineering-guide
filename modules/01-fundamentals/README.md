@@ -99,9 +99,7 @@ Questions to think about:
 - Output tokens here stay close to the size of the visible answer. Run it with `Effort.High` and a harder question. What changes?
 - If a support chat has 40 turns, what happens to the cost of turn 40?
 
-## What a Staff engineer does with it
-
-This section is my view, based on the sources below. It is not a rule.
+## What a Staff engineer does with it (my view)
 
 - **Decides** which model and effort level a feature uses, based on cost per completed task, not cost per request.
 - **Sets a standard** that every AI feature logs `usage` (input, output and cache tokens) per request, so cost is visible from day one.
@@ -117,14 +115,14 @@ This section is my view, based on the sources below. It is not a rule.
 
 ## Sources
 
-I checked each source on the date shown. If the date is old, the page may have changed.
+Sources checked on 2026-12-15. If that date is old, the pages may have changed.
 
-[^ctx]: [Context windows, Claude docs](https://platform.claude.com/docs/en/build-with-claude/context-windows): what counts toward the window, 1M window on current models, each turn resends history, thinking billed as output, context rot. Claude Haiku 5.5 is in the 1M list. Checked 2026-12-15.
+[^ctx]: [Context windows, Claude docs](https://platform.claude.com/docs/en/build-with-claude/context-windows): what counts toward the window, 1M window on current models, each turn resends history, thinking billed as output, context rot. Claude Haiku 5.5 is in the 1M list.
 
-[^tokens]: [Token counting, Claude docs](https://platform.claude.com/docs/en/build-with-claude/token-counting): the count is an estimate, Claude 4.7 and later models use a newer tokenizer that gives about 30% more tokens, counting is free. Checked 2026-12-15.
+[^tokens]: [Token counting, Claude docs](https://platform.claude.com/docs/en/build-with-claude/token-counting): the count is an estimate, Claude 4.7 and later models use a newer tokenizer that gives about 30% more tokens, counting is free.
 
-[^price]: [Pricing, Claude docs](https://platform.claude.com/docs/en/about-claude/pricing): Claude Haiku 5.5 at $0.10 input and $0.50 output per million tokens (prompts up to 100,000 tokens). Checked 2026-12-15.
+[^price]: [Pricing, Claude docs](https://platform.claude.com/docs/en/about-claude/pricing): Claude Haiku 5.5 at $0.10 input and $0.50 output per million tokens (prompts up to 100,000 tokens).
 
-[^effort]: [Effort, Claude docs](https://platform.claude.com/docs/en/build-with-claude/effort): at lower effort the model can skip thinking on simpler problems. Checked 2026-12-15.
+[^effort]: [Effort, Claude docs](https://platform.claude.com/docs/en/build-with-claude/effort): at lower effort the model can skip thinking on simpler problems.
 
 [^lab]: Measured with the lab in this module on Claude Haiku 5.5, 2026-12-08. The overhead per request is estimated by counting a one-character message. Your numbers will differ a little.
