@@ -1,0 +1,4 @@
+[
+  { "code": "WELCOME5", "percent": 5, "minimumTotal": 0 },
+  { "code": "SAVE10", "percent": 10, "minimumTotal": 200 }
+]

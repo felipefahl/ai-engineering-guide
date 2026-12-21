@@ -12,7 +12,7 @@ This is a learning log, not a course from an expert. If something is wrong or ou
 |---|---|---|---|
 | 01 | [Fundamentals: tokens, context window, statelessness](modules/01-fundamentals/README.md) | Draft | 2026-12-15 |
 | 02 | [Context engineering: managing the history](modules/02-context-engineering/README.md) | Draft | 2026-12-16 |
-| 03 | The harness: agent loop, tools, MCP, skills, hooks, subagents | Planned | |
+| 03 | [The harness: agent loop and tools](modules/03-harness/README.md) | Draft | 2026-12-21 |
 | 04 | Evals: golden sets, LLM-as-judge, regression | Planned | |
 | 05 | Observability, cost and latency | Planned | |
 | 06 | Retrieval (RAG) | Planned | |

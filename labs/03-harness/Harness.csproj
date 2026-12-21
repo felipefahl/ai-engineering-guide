@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Anthropic" Version="13.18.0" />
+  </ItemGroup>
+
+  <!-- The files the agent reads. They are data for the lab, not part of the build. -->
+  <ItemGroup>
+    <Compile Remove="sample/**" />
+    <None Remove="sample/**" />
+    <Content Include="sample/**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
